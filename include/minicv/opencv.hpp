@@ -3,6 +3,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <stdexcept>
 #include <algorithm>
 #include <fstream>
 
@@ -65,6 +66,23 @@ namespace pix {
         color();
         color(uc r, uc g, uc b);
         color(uc val);
+    };
+
+    struct image{
+    public:
+        int w , h, maxval;
+        string type;
+        
+        image();
+        image(int w, int h, int maxval);
+        image(int w, int h, int maxval, string type);
+    };
+
+    class Mat{
+    public:
+        size_t r, c;
+        vector<color> data;
+        fstream path;
     };
 
 }
