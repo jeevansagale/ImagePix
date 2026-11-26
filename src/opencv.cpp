@@ -50,66 +50,16 @@ namespace pix {
 }
 
 
-// Image initlization
-namespace pix {
-    image::image(){
-        h = w = maxval = 0;
-        type = "P6";
-    }
-
-    image::image(int w, int h, int maxval){
-        static bool warning = true;
-
-        if(w < 0) w = 0;
-        else w = w;
-
-        if(h < 0) h = 0;
-        else h = h;
-
-        if(maxval < 0) maxval = 0;
-        else maxval = maxval;
-
-        if(warning){
-            cerr << "Heigh/Width/Maxval can't be negative\n";
-            warning = false;
-        }
-        
-        type = "P6";
-    }
-
-    // Default type is P6 so user can change it to P3
-    image::image(int w, int h, int maxval, string type){
-        static bool check = false;
-        
-        if(w < 0) {check = true; w = 0;}
-        else w = w;
-
-        if(h < 0) {check = true; h = 0;}
-        else h = h;
-
-        if(maxval < 0) {check = true; maxval = 0;}
-        else maxval = maxval;
-
-        if(check){
-            cerr << "Heigh/Width/Maxval can't be negative\n";
-            check = false;
-        }
-
-        if(type != "P3" && type != "P6") throw std::invalid_argument("This format isn't allowed[Other P formats are under development]\n");
-        else type = type;
-    }
-
-    void image::get_file_info(string path){
-        fstream file(path, ios::in);
-        file >> type;
-        file >> w >> h;
-        file >> maxval;
-
-        file.get();
-    }
-}
-
 
 namespace pix {
-    
+    imageHeader::imageHeader(){
+        magicNum = "P6";
+        maxVal = 255;
+    }
+
+    imageHeader::imageHeader(string magicnum, int maxval){
+        maxVal = clamp<int>(maxval, 0 , 255);
+        magicNum = magicnum;
+        maxVal = maxval; 
+    }
 }

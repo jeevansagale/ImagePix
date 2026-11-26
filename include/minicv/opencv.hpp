@@ -69,20 +69,26 @@ namespace pix {
         color(uc val);
     };
 
-    struct image{
+
+    struct imageHeader{
     public:
-        int w , h, maxval;
-        string type;
-        
-        image();
-        image(int w, int h, int maxval);
-        image(int w, int h, int maxval, string type);
-        void get_file_info(string path);
+        string magicNum;
+        int maxVal;
+
+        imageHeader();
+        imageHeader(string magicnum, int max);
+        imageHeader(int max, string magicnum);
     };
 
 
     class Mat{
     public:
-        
+        size_t w, h;
+        vector<color> data;
+        imageHeader header;
+
+        static Mat read(string src);
+        Mat &get();
+        Mat create(size_t w, size_t h, imageHeader header, string dst);
     };
 }
