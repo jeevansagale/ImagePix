@@ -20,6 +20,7 @@ first, user should be able to create and load .ppm files
 and process them
 I think using vector<uc> mat like in OpenCV and then converting that
 1D vec --> 2D vec for like processing
+It ONLY will support ppm formats
 */
 
 /**
@@ -76,13 +77,12 @@ namespace pix {
         image();
         image(int w, int h, int maxval);
         image(int w, int h, int maxval, string type);
+        void get_file_info(string path);
     };
+
 
     class Mat{
     public:
-        size_t r, c;
-        vector<color> data;
-        fstream path;
+        
     };
-
 }
