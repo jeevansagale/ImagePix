@@ -35,8 +35,26 @@ public:
 
 
 // wrong input channels
-class invalid_image_channel: public invalid_argument{
+class overflow_ascii_error: public overflow_error{
 public:
-    explicit invalid_image_channel(const string &msg): invalid_argument(msg){}
+    explicit overflow_ascii_error(const string &msg): overflow_error(msg){}
+};
+
+
+class overflow_bin_error: public overflow_error{
+public:
+    explicit overflow_bin_error(const string &msg): overflow_error(msg){}
+};
+
+
+class underflow_ascii_error: public underflow_error{
+public:
+    explicit underflow_ascii_error(const string &msg): underflow_error(msg){}
+};
+
+
+class underflow_bin_error: public underflow_error{
+public:
+    explicit underflow_bin_error(const string &msg): underflow_error(msg){}
 };
 
