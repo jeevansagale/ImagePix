@@ -1,4 +1,4 @@
-#include "../include/minicv/opencv.hpp"
+#include "../include/minicv/pix.hpp"
 #include <filesystem>
 #include <fstream>
 
