@@ -1,4 +1,6 @@
 /build/app
+
 *.ppm
-build.sh
+
+*.sh
 
