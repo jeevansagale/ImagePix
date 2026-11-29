@@ -1,6 +1,9 @@
-/build/app
+/build/*
 
 *.ppm
 
+/scripts/*
 *.sh
+
+docs/*
 
