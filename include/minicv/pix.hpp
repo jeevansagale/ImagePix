@@ -1,48 +1,17 @@
-
 /**
-So, creating a image processing library for .ppm format
-first, user should be able to create and load .ppm files
-and process them
-I think using vector<uc> mat like in OpenCV and then converting that
-1D vec --> 2D vec for like processing
-It ONLY will support ppm formats
- DEFAULT: is P6
+    Library for processing and 
+    performing operation on
+    NETPBM Image format family
 */
 
-/**
- @future plan: add CPU and GPU CUDA optimization; Support different formats for .ppm
-*/
-
-/**
-ARCHITECTURE:
-├── include
-│   └── minicv
-│       ├── color.hpp
-│       ├── filter.hpp
-│       ├── opencv.hpp
-│       └── preprocess.hpp
-├── main.cpp
-└── src
-    ├── color.cpp
-    ├── filter.cpp
-    ├── opencv.cpp
-    └── preprocess.cpp
-
-4 directories, 10 files
-*/
-
-
-/**
- @brief 
- filter     - Apply filters such as gaussian blur 
- color      - Apply color filters like invert color
- preprocess - Initial declaration 
- MAINFILE:
- opencv     - Main file combining containg image file and its attributes
+/** Core Header 
+    Image input, output, read, write
+    DEFAULT: Type - P6 | maxval - 255
 */
 
 
 #pragma once
+#include <cstdint>
 #include <endian.h>
 #include <iostream>
 #include <vector>
@@ -50,46 +19,42 @@ ARCHITECTURE:
 #include <stdexcept>
 #include <algorithm>
 #include <fstream>
+#include "../error.hpp"
 
+#define DEFAULT_TYPE "P6"
+#define DEFAULT_MAXVAL 255
 
 using std::cout, std::cin, std::cerr;
 using std::vector, std::string;
-using std::sort, std::clamp;
+using std::sort, std::max, std::min;
+using std::invalid_argument, std::overflow_error, std::underflow_error, std::runtime_error;
 using std::ios, std::fstream, std::ofstream, std::ifstream;
-using uc = unsigned char;
+using ui8 = uint8_t;
+using ui16 = uint16_t;
+using ui32 = uint32_t;
+
+
 
 namespace pix {
-    template <typename T>
-    T clamp(T val , T low, T high);
     
-    struct color{
+    // Common image header
+    struct Mat{
     public:
-        uc r, g, b;
-        
-        color();
-        color(uc r, uc g, uc b);
-        color(uc val);
+        ui32 width, height, maxval;
+        string type;
+        vector<ui8> data;
+
+        Mat();
+        Mat(ui32 w, ui32 h, ui32 maxval, string type);
+        Mat(ui32 w, ui32 h, string type);
+        Mat(ui32 w, ui32 h);
     };
 
-
-    struct imageHeader{
-    public:
-        string magicNum;
-        int maxVal;
-
-        imageHeader();
-        imageHeader(string magicnum, int max);
-    };
+    Mat imread(string src);
+}
 
 
-    class Mat{
-    public:
-        size_t w, h;
-        vector<color> data;
-        imageHeader header;
-
-        static Mat read(string src);
-        Mat &get();
-        Mat create(size_t w, size_t h, imageHeader header, string dst);
-    };
+template <typename T>
+T clamp(T val, T lo, T hi){
+    return min(max(val, lo) , hi);
 }
