@@ -9,7 +9,6 @@
     DEFAULT: Type - P6 | maxval - 255
 */
 
-
 #pragma once
 #include <cstdint>
 #include <endian.h>
@@ -19,42 +18,76 @@
 #include <stdexcept>
 #include <algorithm>
 #include <fstream>
+#include <cmath>
+#include <filesystem>
+#include <array>
 #include "../error.hpp"
 
+
+// The library's default will be P6. 
 #define DEFAULT_TYPE "P6"
-#define DEFAULT_MAXVAL 255
+#define DEFAULT_CHANNEL 3
+#define DEFAULT_MAXVALUE 255
+#define DEAULT_BITDEPTH 8
+
 
 using std::cout, std::cin, std::cerr;
 using std::vector, std::string;
 using std::sort, std::max, std::min;
 using std::invalid_argument, std::overflow_error, std::underflow_error, std::runtime_error;
 using std::ios, std::fstream, std::ofstream, std::ifstream;
+using std::ceil, std::log2;
+using std::filesystem::path;
+using std::array;
 using ui8 = uint8_t;
 using ui16 = uint16_t;
 using ui32 = uint32_t;
 
 
+// ALLOWED EXTENSIONS
+extern const array<string, 7> extensions;
+
 
 namespace pix {
-    
-    // Common image header
     struct Mat{
+    private: 
+        size_t height, width;
+
+        int channels;
+        int maxValue;
+        int bitDepth;
+
     public:
-        ui32 width, height, maxval;
-        string type;
-        vector<ui8> data;
+        vector<ui16> data;
+        size_t getHeight();
+        size_t getWidth();
 
-        Mat();
-        Mat(ui32 w, ui32 h, ui32 maxval, string type);
-        Mat(ui32 w, ui32 h, string type);
-        Mat(ui32 w, ui32 h);
-    };
+        int getChannels();
+        int getMaxValue();
+        int getBitDepth();
 
-    Mat imread(string src);
+        uint16_t& at(size_t x, size_t y, int c);
+
+        Mat();                                        // Defualt for write_image containg DEFAULT_TYPE and DEFAULT_MAXVAL
+        Mat(size_t x, size_t y);                      // Define size for width and height for Defualt             
+        Mat(size_t x, size_t y, int c, int m);        // Define size for width and height with channels and maxval.
+        Mat(size_t x, size_t y, int c, int m, int b); // Full defination
+    }; 
+
+    Mat read_image(string path);
+    Mat write_image(string path);
+    
 }
 
 
 template <typename T>
 T clamp(T val, T lo, T hi){
     return min(max(val, lo) , hi);
+}
+
+
+template <typename T = bool>
+bool check_extension(string path){
+    string extension = std::filesystem::path(path).extension();
+    return find(extensions.begin() , extensions.end(), extension);
 }
