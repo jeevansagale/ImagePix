@@ -2,7 +2,7 @@
  
 > A C++ library to process Netpbm format images
 
-![logo](assets/logo.webp)
+<img src="assets/logo.webp" alt="logo" style="width: 250px; height: 150px; object-fit: cover; object-position: center;">
 
 
 ## Progress
