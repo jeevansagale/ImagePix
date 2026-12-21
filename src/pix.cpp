@@ -170,12 +170,30 @@ namespace pix{
             }
         }
 
+        file.close();
         return mat;
     }
 
-    // WRITE IMAGE
-    Mat write_image(string path){
+    // WRITE IMAGE [EARLIER IMPLEMENTATION FOR P6 only]
+    Mat write_image(string path, Mat &mat){
+        ofstream file(path, ios::out | ios::binary);
+        file.write(reinterpret_cast<char*>(mat.data.data()), mat.data.size() * sizeof(ui8));
+        file.close();
+        return mat;
+    }
 
+
+
+    void write_image_to_file(string path, Mat &mat){
+        ofstream file(path, ios::out | ios::binary);
+        
+        file << "P5" << "\n";
+        file << mat.getWidth() << " " << mat.getHeight() << "\n";
+        file << 255 << "\n";
+
+        file.write(reinterpret_cast<char*>(mat.data.data()), mat.getWidth() * mat.getHeight() * 3);
+
+        file.close();
     }
     
 }

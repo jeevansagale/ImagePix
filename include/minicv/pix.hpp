@@ -75,7 +75,9 @@ namespace pix {
     }; 
 
     Mat read_image(string path);
-    Mat write_image(string path);
+
+    Mat write_image(string path, Mat &mat);
+    void write_image_to_file(string path, Mat &mat);
     
 }
 
