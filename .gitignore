@@ -1,0 +1,10 @@
+/build/*
+
+*.ppm
+*.pgm
+
+/scripts/*
+*.sh
+
+docs/*
+
